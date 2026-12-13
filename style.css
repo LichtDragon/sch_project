@@ -1,0 +1,578 @@
+/* ============================================================
+   Grundfarben und Design-Tokens
+   ============================================================ */
+:root {
+    --bg: #f6f4ee;
+    --sf: #ffffff;
+    --tx: #1b1f2a;
+    --mu: #5d6475;
+    --bd: #dcd8cc;
+    --a1: #b86e00;   /* orange  – Gesetz 1 */
+    --a2: #0b7f70;   /* gruen   – Gesetz 2 */
+    --a3: #6244c4;   /* violett – Gesetz 3 */
+    --a4: #bf3f0a;   /* rot     – Exzentrizitaet / Geschwindigkeit */
+    --sun: #f5b301;  /* Sonne */
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #10141f;
+        --sf: #1a2030;
+        --tx: #eef0f6;
+        --mu: #a2a9bb;
+        --bd: #2c3448;
+        --a1: #f2b04a;
+        --a2: #3fd0bb;
+        --a3: #a998ff;
+        --a4: #ff9a62;
+    }
+}
+
+/* ============================================================
+   Basis
+   ============================================================ */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--tx);
+    font: 18px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ============================================================
+   Kopfbereich
+   ============================================================ */
+.site-header {
+    background: var(--sf);
+    border-bottom: 1.5px solid var(--bd);
+    padding: 36px 0;
+    text-align: center;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: clamp(34px, 6vw, 54px);
+    line-height: 1.1;
+}
+
+/* ============================================================
+   Abschnitte
+   ============================================================ */
+.section {
+    background: var(--sf);
+    border: 1.5px solid var(--bd);
+    border-radius: 16px;
+    padding: 28px 32px 32px;
+    margin: 28px 0;
+}
+
+.section h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 16px;
+    font-size: clamp(24px, 4vw, 32px);
+    line-height: 1.2;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--bd);
+}
+
+.sec-num {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--c, var(--tx));
+    color: var(--sf);
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.section h3 {
+    margin: 24px 0 12px;
+    font-size: 22px;
+}
+
+.section p {
+    margin: 0 0 14px;
+    max-width: 680px;
+}
+
+/* Gesetzesformulierung hervorgehoben */
+.law {
+    background: var(--bg);
+    border-left: 6px solid var(--c, var(--a4));
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    font-size: 20px;
+    margin: 18px 0;
+}
+
+/* ============================================================
+   Karten in der Einleitung
+   ============================================================ */
+.sum-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.sum-card {
+    border: 1.5px solid var(--bd);
+    border-top: 6px solid var(--c);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.sum-card b {
+    color: var(--c);
+}
+
+.sum-card p {
+    margin: 6px 0 0;
+    font-size: 17px;
+}
+
+/* ============================================================
+   Zeitstrahl (Geschichte)
+   ============================================================ */
+.timeline {
+    list-style: none;
+    margin: 20px 0;
+    padding: 0 0 0 26px;
+    border-left: 4px solid var(--a4);
+}
+
+.timeline li {
+    position: relative;
+    margin: 0 0 18px;
+    padding-left: 14px;
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: -34px;
+    top: 7px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--a4);
+}
+
+.timeline b {
+    color: var(--a4);
+}
+
+/* ============================================================
+   Hinweis-Box
+   ============================================================ */
+.note {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 18px;
+    font-size: 17px;
+}
+
+/* ============================================================
+   Vorwissen: Ellipse + Begriffsliste
+   ============================================================ */
+.two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+    .two-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+.stage {
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 12px;
+    margin: 0;
+}
+
+.stage svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.term-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.term {
+    border-left: 5px solid var(--k);
+    padding: 4px 0 4px 12px;
+}
+
+.term dt {
+    font-weight: 700;
+}
+
+.term dd {
+    margin: 2px 0 0;
+    color: var(--mu);
+    font-size: 16.5px;
+}
+
+/* ============================================================
+   Simulationen
+   ============================================================ */
+.sim {
+    border: 1.5px solid var(--bd);
+    border-radius: 14px;
+    padding: 18px 20px 20px;
+    margin-top: 20px;
+    background: var(--sf);
+}
+
+.sim h3 {
+    margin-top: 0;
+}
+
+.sim-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+@media (max-width: 760px) {
+    .sim-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Bedienelemente unter der Grafik */
+.controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.controls button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: var(--c, var(--tx));
+    color: var(--sf);
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.controls .big {
+    width: 64px;
+    height: 64px;
+    font-size: 24px;
+}
+
+/* Seitliche Bedienelemente */
+.sim-side {
+    display: flex;
+    flex-direction: column;
+}
+
+.slider-box {
+    display: block;
+    border: 1.5px solid var(--bd);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+.slider-box b {
+    color: var(--c, var(--a4));
+}
+
+.slider-box input[type="range"] {
+    width: 100%;
+    accent-color: var(--c, var(--a4));
+    height: 32px;
+    display: block;
+}
+
+.check-box {
+    border: 1.5px solid var(--bd);
+    border-radius: 12px;
+    padding: 10px 14px 12px;
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.check-box legend {
+    padding: 0 6px;
+    color: var(--mu);
+    font-size: 15px;
+}
+
+.check-box label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 7px 0;
+    cursor: pointer;
+}
+
+.check-box input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--c, var(--a4));
+    flex: none;
+}
+
+/* Ausgabefeld mit Werten */
+.readout {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 16.5px;
+    margin-bottom: 10px;
+}
+
+.readout b {
+    color: var(--c, var(--a4));
+}
+
+/* Geschwindigkeitsbalken (Gesetz 2) */
+.speed-box {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.speed-bar {
+    height: 14px;
+    background: var(--bg);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+.speed-bar i {
+    display: block;
+    height: 100%;
+    background: var(--a4);
+    width: 0;
+    transition: width 0.1s linear;
+}
+
+/* Planeten-Auswahl (Gesetz 3) */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.chips button {
+    font: inherit;
+    font-size: 16px;
+    padding: 7px 14px;
+    border-radius: 99px;
+    border: 1.5px solid var(--a3);
+    background: none;
+    color: var(--tx);
+    cursor: pointer;
+}
+
+.chips button:hover {
+    background: var(--a3);
+    color: var(--sf);
+}
+
+/* ============================================================
+   Legende
+   ============================================================ */
+.legend {
+    border: 1.5px dashed var(--bd);
+    border-radius: 12px;
+    padding: 12px 16px 14px;
+    margin-top: 16px;
+}
+
+.legend h4 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: var(--mu);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.legend ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 6px 20px;
+    font-size: 16px;
+}
+
+.legend li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.legend i {
+    flex: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--k);
+    transform: translateY(1px);
+}
+
+/* ============================================================
+   Merkpunkte unter den Simulationen
+   ============================================================ */
+.takeaways {
+    margin: 16px 0 0;
+    padding-left: 22px;
+    font-size: 17px;
+}
+
+.takeaways li {
+    margin-bottom: 6px;
+}
+
+/* ============================================================
+   Zusammenfassung: Tabelle
+   ============================================================ */
+.summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 17px;
+}
+
+.summary-table th,
+.summary-table td {
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--bd);
+    vertical-align: top;
+}
+
+.summary-table th {
+    background: var(--bg);
+}
+
+@media (max-width: 640px) {
+    .summary-table {
+        font-size: 15.5px;
+    }
+}
+
+/* ============================================================
+   Quellen
+   ============================================================ */
+.sources {
+    margin: 0;
+    padding-left: 22px;
+    font-size: 17px;
+}
+
+.sources li {
+    margin-bottom: 10px;
+}
+
+.sources a {
+    color: var(--a3);
+}
+
+/* ============================================================
+   Fusszeile
+   ============================================================ */
+.site-footer {
+    background: var(--sf);
+    border-top: 4px solid var(--tx);
+    margin-top: 40px;
+    padding: 28px 0 36px;
+    color: var(--mu);
+    text-align: center;
+    font-size: 15.5px;
+}
+
+.footer-logo {
+    width: 220px;
+    max-width: 70%;
+}
+
+.footer-title {
+    margin: 4px 0 14px;
+    color: var(--tx);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.footer-legal {
+    max-width: 620px;
+    margin: 0 auto;
+    padding-top: 14px;
+    border-top: 1.5px solid var(--bd);
+}
+
+/* ============================================================
+   Team-Logo: Animation beim Scrollen
+   ============================================================ */
+.logo-popup {
+    position: fixed;                    /* bleibt am Bildschirmrand */
+    right: 16px;
+    bottom: 20px;
+    width: clamp(150px, 16vw, 260px);
+    z-index: 10;                        /* liegt ueber der Seite */
+    pointer-events: none;               /* blockiert keine Klicks */
+    opacity: 0;
+    transform: translateX(110%) rotate(10deg) scale(0.7);   /* versteckt rechts */
+    transition: transform 0.6s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.4s;
+}
+
+.logo-popup.sichtbar {
+    opacity: 1;
+    transform: none;                    /* an seinem Platz */
+}
+
+/* ============================================================
+   Reduzierte Bewegung
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
